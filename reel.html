@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Website Auto Redirect</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    text-align: center;
+    background: #1e293b;
+    border-radius: 15px;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    margin: 25px auto;
+    border: 4px solid #334155;
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Automatic Redirect</h2>
+    <div class="loader"></div>
+    <p id="message">Checking your next destination...</p>
+</div>
+
+<script>
+
+// =================================
+// CONFIGURATION: FIVE WEBSITES
+// =================================
+
+const websites = [
+    "https://best.bikanernews.in/medical-tourism-in-india-2026-complete-guide-for-international-patients/",
+    "https://super.greaternoida.co.in/top-hospital-in-chennai/",
+    "https://premedi.militarycompare.com/heart-surgery-cost-in-india-for-foreigners-2026-pricing-guide/",
+    "https://ec.mkshonda.com/top-5-hospitals-in-chennai/",
+    "https://best.suddivedhike.com/medical-tourism-in-india-2026-complete-guide-for-international-patients/"
+];
+
+// =================================
+// AUTOMATIC REDIRECT LOOP
+// =================================
+
+// Browser-based counter
+let count = Number(
+    localStorage.getItem("redirect_count") || 0
+);
+
+count++;
+
+// Save counter
+localStorage.setItem("redirect_count", count);
+
+// Select website
+const index = (count - 1) % websites.length;
+
+// Destination
+const destination = websites[index];
+
+// Display visit information
+document.getElementById("message").textContent =
+    "Redirecting to Website " + (index + 1) + "...";
+
+// Automatic redirect
+window.location.replace(destination);
+
+</script>
+
+</body>
+</html>
